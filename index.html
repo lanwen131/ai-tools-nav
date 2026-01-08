@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI工具导航 - 发现最棒的人工智能工具</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #4f46e5;
+            --secondary-color: #7c3aed;
+            --accent-color: #ec4899;
+            --background-color: #f8fafc;
+            --card-background: #ffffff;
+            --text-primary: #1e293b;
+            --text-secondary: #64748b;
+            --border-color: #e2e8f0;
+            --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+            --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+            --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+            --radius-sm: 0.375rem;
+            --radius-md: 0.5rem;
+            --radius-lg: 0.75rem;
+            --transition: all 0.3s ease;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background-color: var(--background-color);
+            color: var(--text-primary);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 2rem 0;
+            text-align: center;
+            box-shadow: var(--shadow-md);
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .subtitle {
+            font-size: 1.125rem;
+            opacity: 0.9;
+            margin-bottom: 2rem;
+        }
+
+        /* Search */
+        .search-container {
+            max-width: 600px;
+            margin: 0 auto 2rem;
+            position: relative;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            font-size: 1rem;
+            border: none;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-md);
+            outline: none;
+            transition: var(--transition);
+        }
+
+        .search-input:focus {
+            box-shadow: var(--shadow-lg);
+            transform: translateY(-1px);
+        }
+
+        .search-icon {
+            position: absolute;
+            right: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-secondary);
+            width: 20px;
+            height: 20px;
+        }
+
+        /* Categories */
+        .categories {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 2rem;
+            justify-content: center;
+        }
+
+        .category-btn {
+            background-color: var(--card-background);
+            color: var(--text-primary);
+            border: 1px solid var(--border-color);
+            padding: 0.5rem 1rem;
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 0.875rem;
+            font-weight: 500;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .category-btn:hover {
+            background-color: var(--primary-color);
+            color: white;
+            transform: translateY(-1px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .category-btn.active {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        /* Tools Grid */
+        .tools-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+
+        /* Tool Card */
+        .tool-card {
+            background-color: rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: var(--radius-lg);
+            padding: 1.5rem;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.05), 0 1px 2px rgba(0, 0, 0, 0.1);
+            transition: var(--transition);
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .tool-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.2) 0%, rgba(255, 255, 255, 0) 100%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .tool-card > * {
+            position: relative;
+            z-index: 1;
+        }
+
+        .tool-card:hover {
+            box-shadow: var(--shadow-lg);
+            transform: translateY(-2px);
+            border-color: var(--primary-color);
+        }
+
+        .tool-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .tool-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.25rem;
+            margin-right: 1rem;
+        }
+
+        .tool-title {
+            font-size: 1.125rem;
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+            color: var(--text-primary);
+        }
+
+        .tool-category {
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+            background-color: var(--background-color);
+            padding: 0.125rem 0.5rem;
+            border-radius: var(--radius-sm);
+            display: inline-block;
+        }
+
+        .tool-description {
+            color: var(--text-secondary);
+            font-size: 0.875rem;
+            margin-bottom: 1rem;
+            line-height: 1.5;
+        }
+
+        .tool-link {
+            display: inline-flex;
+            align-items: center;
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: 500;
+            transition: var(--transition);
+            font-size: 0.875rem;
+        }
+
+        .tool-link:hover {
+            color: var(--secondary-color);
+            transform: translateX(4px);
+        }
+
+        .tool-link svg {
+            margin-left: 0.25rem;
+            width: 16px;
+            height: 16px;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--card-background);
+            border-top: 1px solid var(--border-color);
+            padding: 2rem 0;
+            text-align: center;
+            color: var(--text-secondary);
+        }
+
+        .footer-content {
+            font-size: 0.875rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2rem;
+            }
+
+            .subtitle {
+                font-size: 1rem;
+            }
+
+            .tools-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .categories {
+                gap: 0.375rem;
+            }
+
+            .category-btn {
+                padding: 0.375rem 0.75rem;
+                font-size: 0.8125rem;
+            }
+        }
+
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 4rem 2rem;
+            color: var(--text-secondary);
+        }
+
+        .empty-state h3 {
+            font-size: 1.25rem;
+            margin-bottom: 0.5rem;
+            color: var(--text-primary);
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .tool-card {
+            animation: fadeIn 0.3s ease forwards;
+        }
+
+        /* Loading */
+        .loading {
+            text-align: center;
+            padding: 3rem;
+            color: var(--text-secondary);
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>🤖 AI工具导航</h1>
+            <p class="subtitle">发现最棒的人工智能工具，提升你的工作效率</p>
+            <div class="search-container">
+                <input type="text" class="search-input" placeholder="搜索AI工具..." id="searchInput">
+                <svg class="search-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                </svg>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="categories" id="categories"></div>
+        <div class="tools-grid" id="toolsGrid"></div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <p>AI工具导航 © 2024 | 发现人工智能的无限可能</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // AI Tools Data
+        const aiTools = [
+            {
+                id: 1,
+                name: "ChatGPT",
+                category: "聊天助手",
+                description: "OpenAI开发的强大聊天机器人，能够生成自然语言文本，回答问题，协助创作。",
+                url: "https://chat.openai.com",
+                icon: "💬"
+            },
+            {
+                id: 2,
+                name: "MidJourney",
+                category: "图像生成",
+                description: "基于文本描述生成高质量图像的AI工具，广泛应用于设计和创意领域。",
+                url: "https://www.midjourney.com",
+                icon: "🎨"
+            },
+            {
+                id: 3,
+                name: "GitHub Copilot",
+                category: "代码辅助",
+                description: "AI驱动的代码生成工具，帮助开发者快速编写代码，提高开发效率。",
+                url: "https://github.com/features/copilot",
+                icon: "💻"
+            },
+            {
+                id: 4,
+                name: "DALL-E 3",
+                category: "图像生成",
+                description: "OpenAI的图像生成模型，能够根据文本描述创建高度详细的图像。",
+                url: "https://openai.com/dall-e-3",
+                icon: "🖼️"
+            },
+            {
+                id: 5,
+                name: "Notion AI",
+                category: "办公助手",
+                description: "集成在Notion中的AI助手，帮助用户写作、编辑和组织内容。",
+                url: "https://www.notion.so/ai",
+                icon: "📝"
+            },
+            {
+                id: 6,
+                name: "DeepL",
+                category: "翻译工具",
+                description: "AI驱动的翻译服务，提供高质量的多语言翻译，支持多种文件格式。",
+                url: "https://www.deepl.com",
+                icon: "🌐"
+            },
+            {
+                id: 7,
+                name: "Grammarly",
+                category: "写作辅助",
+                description: "AI写作助手，帮助用户检查语法、拼写和风格，提高写作质量。",
+                url: "https://www.grammarly.com",
+                icon: "✍️"
+            },
+            {
+                id: 8,
+                name: "Stable Diffusion",
+                category: "图像生成",
+                description: "开源的AI图像生成模型，允许用户根据文本提示创建图像。",
+                url: "https://stability.ai/stable-diffusion",
+                icon: "⚡"
+            },
+            {
+                id: 9,
+                name: "Claude",
+                category: "聊天助手",
+                description: "Anthropic开发的AI助手，专注于安全性和长文本处理能力。",
+                url: "https://www.anthropic.com/claude",
+                icon: "🤖"
+            },
+            {
+                id: 10,
+                name: "Canva AI",
+                category: "设计工具",
+                description: "Canva的AI功能，帮助用户快速创建设计，包括图像生成和智能编辑。",
+                url: "https://www.canva.com/ai",
+                icon: "🎨"
+            },
+            {
+                id: 11,
+                name: "Codeium",
+                category: "代码辅助",
+                description: "免费的AI代码生成器，支持多种编程语言和IDE。",
+                url: "https://codeium.com",
+                icon: "🔧"
+            },
+            {
+                id: 12,
+                name: "Adobe Firefly",
+                category: "设计工具",
+                description: "Adobe的AI创意工具，用于生成图像、文本效果和编辑内容。",
+                url: "https://www.adobe.com/sensei/generative-ai/firefly.html",
+                icon: "🔥"
+            }
+        ];
+
+        // Get unique categories
+        const categories = ['全部', ...new Set(aiTools.map(tool => tool.category))];
+
+        // DOM Elements
+        const categoriesContainer = document.getElementById('categories');
+        const toolsGrid = document.getElementById('toolsGrid');
+        const searchInput = document.getElementById('searchInput');
+
+        // State
+        let currentCategory = '全部';
+        let currentSearch = '';
+
+        // Render Categories
+        function renderCategories() {
+            categoriesContainer.innerHTML = categories.map(category => `
+                <button class="category-btn ${category === currentCategory ? 'active' : ''}" 
+                        data-category="${category}">
+                    ${category}
+                </button>
+            `).join('');
+
+            // Add event listeners
+            document.querySelectorAll('.category-btn').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    currentCategory = e.target.dataset.category;
+                    renderCategories();
+                    renderTools();
+                });
+            });
+        }
+
+        // Filter Tools
+        function filterTools() {
+            return aiTools.filter(tool => {
+                const matchesCategory = currentCategory === '全部' || tool.category === currentCategory;
+                const matchesSearch = tool.name.toLowerCase().includes(currentSearch.toLowerCase()) ||
+                                     tool.description.toLowerCase().includes(currentSearch.toLowerCase());
+                return matchesCategory && matchesSearch;
+            });
+        }
+
+        // Render Tools
+        function renderTools() {
+            const filteredTools = filterTools();
+            
+            if (filteredTools.length === 0) {
+                toolsGrid.innerHTML = `
+                    <div class="empty-state" style="grid-column: 1 / -1;">
+                        <h3>🔍 未找到匹配的工具</h3>
+                        <p>尝试调整搜索关键词或选择其他分类</p>
+                    </div>
+                `;
+                return;
+            }
+
+            toolsGrid.innerHTML = filteredTools.map(tool => `
+                <div class="tool-card" onclick="window.open('${tool.url}', '_blank')">
+                    <div class="tool-header">
+                        <div class="tool-icon">${tool.icon}</div>
+                        <div>
+                            <h3 class="tool-title">${tool.name}</h3>
+                            <span class="tool-category">${tool.category}</span>
+                        </div>
+                    </div>
+                    <p class="tool-description">${tool.description}</p>
+                    <a href="${tool.url}" class="tool-link" target="_blank">
+                        访问网站
+                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
+                        </svg>
+                    </a>
+                </div>
+            `).join('');
+        }
+
+        // Initialize
+        function init() {
+            renderCategories();
+            renderTools();
+
+            // Search event listener
+            searchInput.addEventListener('input', (e) => {
+                currentSearch = e.target.value;
+                renderTools();
+            });
+        }
+
+        // Run initialization
+        init();
+    </script>
+</body>
+</html>
